@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - changeSet:
+      id: insert-manager-user
+      author: yuri
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: email, value: "admin@carsharing.com" }
+              - column: { name: password, value: "$2a$10$9d5mM1Df8pHs9TqTvMSWmuuUv1ZOwogF8C8ysR34sAv3ze6Z9ttCa" }
+              - column: { name: first_name, value: "Admin" }
+              - column: { name: last_name, value: "User" }
+        - insert:
+            tableName: users_roles
+            columns:
+              - column: { name: user_id, valueNumeric: "(SELECT id FROM users WHERE email='admin@carsharing.com')" }
+              - column: { name: role_id, valueNumeric: "(SELECT id FROM roles WHERE role='ROLE_MANAGER')" }
